@@ -272,7 +272,7 @@ int32_t CDeviceSimulator::ExecuteData(int32_t DBnum, int32_t offset, int32_t len
 //**********************************************************************************************************************
 int32_t CDeviceSimulator::WriteData(int32_t DBnum, int32_t offset, int32_t len,const void* ulBuffer)
 {
-    auto result = ExecuteData(DBnum, offset, len, (uint8_t*)ulBuffer);
+    int32_t result = 0; //  ExecuteData(DBnum, offset, len, (uint8_t*)ulBuffer);
     LOGDEBUG("Writing DB = " << std::dec << DBnum);
     return result;
 }
@@ -280,7 +280,7 @@ int32_t CDeviceSimulator::WriteData(int32_t DBnum, int32_t offset, int32_t len,c
 //**********************************************************************************************************************
 int32_t CDeviceSimulator::ReadData(int32_t DBnum, int32_t offset, int32_t len, void* ulBuffer)
 {
-    auto result = ExecuteData(DBnum, offset, len, (uint8_t*)ulBuffer);
+    int32_t result = 0; //  ExecuteData(DBnum, offset, len, (uint8_t*)ulBuffer);
     LOGDEBUG("Reading DB = " << std::dec << DBnum);
     return result;
 }

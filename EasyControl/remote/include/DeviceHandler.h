@@ -18,7 +18,7 @@
 #pragma once
 
 #include "remote/include/DeviceInterface.h"
-#include "RemoteHandler.h"
+#include "remote/RemoteHandler/include/Remotehandler.h"
 
 
 namespace remote
@@ -50,11 +50,7 @@ inline BOOL CDeviceHandler::Open(const std::string& filename)
 {
     assert(!m_bOpen);
 
- #if 0 // def _DEBUG
-    m_bOpen = TRUE;
-#else
     m_bOpen = m_pDeviceInterface->Open(filename);
-#endif
     if ( m_bOpen)
     {
         m_bOpen = CRemoteHandler::Open(m_Table);

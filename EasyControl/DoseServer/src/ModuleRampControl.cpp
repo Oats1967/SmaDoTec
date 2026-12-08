@@ -79,11 +79,11 @@ BOOL CModuleRampControl :: Execute ( )
         Dose_EXGetExtLineSetpointState(&bLineExtSetpoint);
         if ( ! bLineExtSetpoint)
         {
-            if (!m_sStepRampDown)
+            if ( ! m_sStepRampDown)
             {
                 CheckRampUp();
             }
-            if (!m_sStepRampUp)
+            if ( ! m_sStepRampUp)
             {
                 CheckRampDown();
             }
@@ -149,6 +149,7 @@ BOOL CModuleRampControl :: CheckRampDown ( void )
             Dose_EXGetRampStep(&fRampStep);
             float32_t fSetpoint = GetLineSetpoint();
             Dose_EXSetMBLineSetpoint(__max(fSetpoint - fRampStep, 0.0F));
+            m_sStepRampUp = 0;
         }
     }
     return bRampDown;
@@ -206,6 +207,7 @@ BOOL CModuleRampControl :: CheckRampUp ( void )
             Dose_EXGetRampStep(&fRampStep);
             float32_t fSetpoint = GetLineSetpoint();
             Dose_EXSetMBLineSetpoint(fSetpoint + fRampStep);
+            m_sStepRampDown = 0;
         }
     }
     return bRampUp;
